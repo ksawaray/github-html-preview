@@ -1,0 +1,98 @@
+.ghhtml-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 20px;
+  color: #fff;
+  background: linear-gradient(135deg, #6e40c9 0%, #a371f7 100%);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 1px 4px rgba(110, 64, 201, 0.45);
+  vertical-align: middle;
+  transition: box-shadow 0.15s, transform 0.1s, opacity 0.15s;
+  margin-right: 4px;
+}
+
+.ghhtml-btn:hover {
+  box-shadow: 0 3px 10px rgba(110, 64, 201, 0.55);
+  transform: translateY(-1px);
+  opacity: 0.95;
+}
+
+.ghhtml-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 4px rgba(110, 64, 201, 0.45);
+}
+
+.ghhtml-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.ghhtml-btn svg {
+  flex-shrink: 0;
+}
+
+/* Dark mode */
+@media (prefers-color-scheme: dark) {
+  .ghhtml-btn {
+    background: linear-gradient(135deg, #7c4ddb 0%, #b48afc 100%);
+    box-shadow: 0 1px 4px rgba(140, 100, 220, 0.5);
+  }
+
+  .ghhtml-btn:hover {
+    box-shadow: 0 3px 10px rgba(140, 100, 220, 0.6);
+  }
+}
+
+/* Error banner */
+.ghhtml-error-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: #57161c;
+  background-color: #fff0f1;
+  border: 1px solid #f1aeb5;
+  border-radius: 6px;
+}
+
+.ghhtml-error-banner a {
+  color: #0969da;
+  text-decoration: underline;
+}
+
+.ghhtml-dismiss {
+  margin-left: auto;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  color: #57161c;
+  padding: 0 4px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .ghhtml-error-banner {
+    color: #ffa198;
+    background-color: #3d1f24;
+    border-color: #8e2a2e;
+  }
+
+  .ghhtml-error-banner a {
+    color: #58a6ff;
+  }
+
+  .ghhtml-dismiss {
+    color: #ffa198;
+  }
+}

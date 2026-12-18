@@ -1,0 +1,6 @@
+node_modules/
+test-results/
+tests/btn-screenshot.png
+tests/toolbar-screenshot.png
+tests/toolbar-wide.png
+tests/csp-check.png

@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "GitHub HTML Preview",
+  "version": "1.0.0",
+  "description": "Render HTML files from GitHub directly in the browser. No token required.",
+  "permissions": ["activeTab"],
+  "host_permissions": [
+    "https://github.com/*",
+    "https://raw.githubusercontent.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://github.com/*/*/blob/*/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_end"
+    }
+  ],
+  "action": {
+    "default_title": "GitHub HTML Preview"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
