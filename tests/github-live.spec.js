@@ -55,8 +55,7 @@ for (const tc of TEST_CASES) {
       btn.click(),
     ]);
 
-    await newPage.waitForURL(/^blob:/, { timeout: 10000 });
-    await newPage.waitForLoadState("load");
+    await newPage.waitForLoadState("load", { timeout: 10000 });
 
     const bodyText = await newPage.locator("body").textContent();
     expect(bodyText?.trim().length).toBeGreaterThan(0);

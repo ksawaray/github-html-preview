@@ -78,8 +78,12 @@
         if (!/(<body[^>]*>)/i.test(injected)) injected = warning + injected;
       }
 
-      const blob = new Blob([injected], { type: "text/html;charset=utf-8" });
-      win.location.href = URL.createObjectURL(blob);
+      // Write directly to the new tab so the preview is not tied to a blob URL.
+      // Blob URLs expire when the creating document navigates away (GitHub SPA),
+      // which causes ERR_FILE_NOT_FOUND after a short time.
+      win.document.open();
+      win.document.write(injected);
+      win.document.close();
     } catch (err) {
       win.close();
       showError(err, rawUrl);

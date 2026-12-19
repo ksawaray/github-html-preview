@@ -63,9 +63,8 @@ test("clicking the button opens a new tab with HTML rendered via DOM extraction"
     btn.click(),
   ]);
 
-  // window.open("", "_blank") navigates to a blob URL after the fetch completes
-  await newPage.waitForURL(/^blob:/, { timeout: 5000 });
-  await newPage.waitForLoadState("load");
+  // document.write() populates the tab directly; wait for the load event it fires
+  await newPage.waitForLoadState("load", { timeout: 5000 });
   const bodyText = await newPage.locator("body").textContent();
   expect(bodyText).toContain("Hello from Preview");
 });
