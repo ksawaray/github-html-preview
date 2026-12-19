@@ -96,13 +96,15 @@
   }
 
   // Fetch strategy:
-  // 1. raw.githubusercontent.com directly (public repos, no auth needed)
-  // 2. DOM extraction — reconstructs source from syntax-highlighted lines;
-  //    works for any repo the user can view, including private repos, with no
-  //    extra network request. The credentials+redirect approach via
-  //    github.com/raw/ is intentionally omitted: GitHub's CDN responds with
-  //    Access-Control-Allow-Origin: * on the token URL, which browsers block
-  //    when credentials:'include' is set (wildcard + credentials is forbidden).
+  // 1. raw.githubusercontent.com directly — works for public repos, no auth needed.
+  // 2. github.com/raw/ with credentials:'same-origin' — works for private repos.
+  //    Same-origin cookies are sent to github.com, which redirects to a CDN URL with
+  //    a time-limited token. cookies are NOT forwarded to the cross-origin CDN hop, so
+  //    the CDN's Access-Control-Allow-Origin:* remains valid (browsers only block
+  //    wildcard ACAO when credentials are included in the cross-origin request itself).
+  // 3. DOM extraction — last resort. GitHub's React viewer uses virtual scrolling, so
+  //    only on-screen lines exist in the DOM; content scrolled out of view is missing,
+  //    which can drop closing tags like </style> and corrupt the preview.
   async function fetchContent(owner, repo, branch, filePath) {
     const rawUrl = `https://raw.githubusercontent.com/${owner}/${repo}/${branch}/${filePath}`;
 
@@ -112,7 +114,16 @@
       if (res.ok) return res.text();
     } catch (_) {}
 
-    // Step 2: DOM extraction (already rendered on the page)
+    // Step 2: private repo — authenticated redirect via github.com/raw/
+    try {
+      const res = await fetch(
+        `https://github.com/${owner}/${repo}/raw/${branch}/${filePath}`,
+        { credentials: "same-origin" }
+      );
+      if (res.ok) return res.text();
+    } catch (_) {}
+
+    // Step 3: DOM extraction (already rendered on the page)
     const domContent = extractFromDOM();
     if (domContent) return domContent;
 
@@ -128,7 +139,16 @@
     }
     // New React-based code viewer (2024+)
     const codeEl = document.querySelector(".react-code-lines");
-    if (codeEl) return codeEl.textContent;
+    if (codeEl) {
+      const lineEls = codeEl.querySelectorAll(".react-code-line-contents");
+      if (lineEls.length > 0) {
+        return Array.from(lineEls).map((el) => el.textContent).join("\n");
+      }
+      // innerText adds \n at block-element boundaries (each line div),
+      // so the result preserves line structure even if the class name above
+      // doesn't match GitHub's current DOM.
+      return codeEl.innerText;
+    }
 
     return null;
   }
